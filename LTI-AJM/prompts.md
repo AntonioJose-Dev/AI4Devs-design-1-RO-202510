@@ -2072,3 +2072,590 @@ Este documento contiene los 10 prompts completos (Prompt 0 al Prompt 9) ejecutad
 6. **Arquitectura** (Prompts 8-9): Definir diseño técnico y componentes (pendientes de documentar)
 
 ---
+
+
+# Prompts utilizados para el diseño de LTI
+
+## 5. Diagrama C4 - Component Level
+
+### Prompt utilizado:
+
+**Contexto:**
+Estoy diseñando LTI, un ATS (Applicant Tracking System) impulsado por IA para startups tech. Necesito crear un diagrama C4 nivel 3 (Component) que muestre en profundidad uno de los componentes más críticos del sistema.
+
+**Request:**
+Crea un diagrama C4 de nivel Component (nivel 3) del **AI Matching Engine**, el componente diferenciador que usa semantic search y ML para emparejar candidatos con vacantes.
+
+**Requisitos técnicos:**
+- Stack: FastAPI + Python async, Supabase (PostgreSQL + pgvector), OpenAI API (embeddings + GPT-4), Redis, Celery
+- El diagrama debe mostrar:
+  1. Componentes internos del container (controllers, services, repositories)
+  2. Relaciones entre componentes
+  3. Dependencias con sistemas externos (OpenAI, Supabase, Redis)
+  4. Capas de observabilidad (logging, metrics, tracing)
+  5. Background jobs (batch matching, model retraining)
+
+**Formato:**
+- Diagrama en sintaxis Mermaid
+- Incluir subgrafos por responsabilidad (API Layer, Orchestration, AI/ML, Data, Observability, Background Jobs)
+- Usar estilos visuales diferenciados por tipo de componente
+- Documentar tecnologías específicas en cada componente (ej: "OpenAI text-embedding-3-large", "pgvector", "XGBoost")
+
+**Enfoque:**
+- Priorizar componentes AI/ML que aportan valor diferencial vs ATS tradicionales
+- Mostrar flujo completo desde request REST/WebSocket hasta respuesta con candidatos rankeados
+- Incluir cache strategy (Redis TTL 15min)
+- Evidenciar observabilidad (structlog, Prometheus, LangSmith)
+
+---
+
+### Respuesta obtenida:
+
+[AQUÍ VA EL DIAGRAMA MERMAID COMPLETO QUE TE DI]
+
+---
+
+### Análisis del resultado:
+
+El diagrama C4 generado muestra el **AI Matching Engine** con 6 capas claramente diferenciadas:
+
+1. **API Layer (3 componentes):**
+   - Matching API Controller (FastAPI REST)
+   - WebSocket Handler (real-time updates)
+   - Auth Middleware (JWT validation)
+
+2. **Orchestration Components (4 componentes):**
+   - Match Orchestrator (coordina pipeline)
+   - Job Analyzer (extrae requirements)
+   - Candidate Analyzer (parsea CVs)
+   - Score Calculator (scoring ponderado)
+
+3. **AI/ML Components (5 componentes):**
+   - Embedding Engine (OpenAI text-embedding-3-large)
+   - Vector Search (pgvector similarity)
+   - Skill Extractor (spaCy NER + LLM)
+   - Bias Detector (fairness analyzer)
+   - Ranking Model (XGBoost retraining)
+
+4. **Data Components (4 componentes):**
+   - Candidate Repository (Supabase client)
+   - Job Repository (Supabase client)
+   - Match Cache (Redis TTL 15min)
+   - Feedback Repository (hiring outcomes)
+
+5. **Observability (3 componentes):**
+   - Logger (structlog JSON)
+   - Metrics Collector (Prometheus/Braintrust)
+   - Tracer (LangSmith/Braintrust)
+
+6. **Background Jobs (2 componentes):**
+   - Batch Matcher (Celery nocturno)
+   - Model Retrainer (Celery semanal)
+
+**Conexiones externas:**
+- OpenAI API (embeddings + GPT-4)
+- Supabase PostgreSQL + pgvector
+- Redis (cache + message queue)
+- Celery queue
+
+**Valor diferencial vs ATS tradicionales:**
+- Semantic matching (embeddings) vs keyword matching
+- ML ranking con feedback loop (hiring outcomes)
+- Bias detection automática
+- Real-time streaming con WebSockets
+- Cache inteligente para optimizar costos API
+
+---
+
+### Iteraciones realizadas:
+
+**Iteración 1:** Prompt inicial solicitando diagrama C4 Component del AI Matching Engine
+
+**Resultado:** Diagrama Mermaid con 24 componentes organizados en 6 capas + 4 sistemas externos, incluyendo 30+ relaciones entre componentes
+
+**Ajustes:** Ninguno necesario - el diagrama cumplió todos los requisitos de profundidad, claridad técnica y alineación con el stack definido
+
+---
+
+### Prompts complementarios (opcional):
+
+Si necesitas expandir otros aspectos:
+
+**Para código de implementación:**
+Genera el código Python completo del componente "Match Orchestrator"
+con FastAPI, async/await, error handling, logging con structlog,
+type hints y tests con pytest. Debe coordinar JobAnalyzer,
+CandidateAnalyzer y ScoreCalculator, con cache Redis.
+
+text
+
+**Para explicación detallada:**
+Explica el flujo completo de ejecución del AI Matching Engine
+paso a paso, desde que un recruiter hace POST a /api/v1/match
+hasta que recibe candidatos rankeados. Incluye decisiones de
+cache, queries pgvector y cálculo de scores.
+
+text
+
+**Para alternativas tecnológicas:**
+Compara pgvector vs Pinecone vs Weaviate para vector search
+en un ATS con 1M candidatos. Criterios: latencia, costo,
+escalabilidad, facilidad integración con Supabase.
+
+text
+undefined
+
+
+
+
+
+
+# Prompts utilizados para el diseño de LTI
+
+Este documento registra los prompts utilizados con asistentes de IA para generar cada uno de los artefactos del diseño del sistema LTI.
+
+---
+
+## 1. Descripción del Software y Lean Canvas
+
+### Prompt:
+Actúa como product manager experto en SaaS B2B para HR tech.
+Necesito diseñar LTI, un ATS (Applicant Tracking System) del futuro
+para startups tech de 20-500 empleados.
+
+Requisitos:
+
+Descripción breve del software (2-3 párrafos)
+
+Valor añadido y ventajas competitivas vs competidores
+(Greenhouse, Lever, Workable)
+
+Funciones principales (5-7 features clave)
+
+Diagrama Lean Canvas completo
+
+Enfoque diferenciador:
+
+IA generativa para matching semántico (no keyword matching)
+
+Colaboración en tiempo real entre recruiters y hiring managers
+
+Automatizaciones inteligentes (scheduling, follow-ups, screening)
+
+Reducción de sesgos con fairness AI
+
+Reducir time-to-hire en 40%
+
+Formato: Markdown con secciones claras y Lean Canvas en tabla
+
+text
+
+---
+
+## 2. Casos de Uso Principales
+
+### Prompt:
+Como analista de sistemas experto en UML y requirements engineering,
+necesito definir los 3 casos de uso principales de LTI
+(ATS impulsado por IA).
+
+Para cada caso de uso proporciona:
+
+Nombre del caso de uso
+
+Actores involucrados
+
+Descripción detallada (precondiciones, flujo principal,
+flujo alternativo, postcondiciones)
+
+Diagrama de caso de uso en sintaxis Mermaid
+
+Casos de uso sugeridos:
+
+Publicar vacante y matching automático de candidatos
+
+Evaluar candidatos colaborativamente (recruiter + hiring manager)
+
+Programar y realizar entrevistas con asistencia IA
+
+Stack técnico: FastAPI, Supabase, OpenAI API, React
+
+text
+
+---
+
+## 3. Modelo de Datos
+
+### Prompt:
+Eres un arquitecto de bases de datos experto en PostgreSQL y diseño
+de esquemas para SaaS multi-tenant.
+
+Diseña el modelo de datos para LTI (ATS con IA) incluyendo:
+
+Entidades principales (mínimo 10)
+
+Atributos con nombre y tipo de dato
+
+Relaciones entre entidades (cardinalidad)
+
+Índices sugeridos para optimizar queries
+
+Diagrama ERD en sintaxis Mermaid
+
+Entidades clave a considerar:
+
+Companies (multi-tenant)
+
+Users (roles: admin, recruiter, hiring_manager, interviewer)
+
+Jobs (vacantes)
+
+Candidates
+
+Applications
+
+Interviews
+
+Evaluations
+
+Skills
+
+Match_Scores (embeddings + ML scores)
+
+Audit_Logs
+
+Requisitos:
+
+Soporte multi-tenant con aislamiento por company_id
+
+Campos para embeddings (vector ARRAY)
+
+Timestamps (created_at, updated_at)
+
+Soft deletes (deleted_at)
+
+JSONB para datos flexibles (metadata, custom_fields)
+
+text
+
+---
+
+## 4. Diseño de Alto Nivel
+
+### Prompt:
+Como arquitecto de software senior especializado en sistemas
+distribuidos y microservicios, diseña la arquitectura de alto nivel
+de LTI (ATS con IA).
+
+Requisitos:
+
+Diagrama de arquitectura en sintaxis Mermaid (C4 Level 1-2)
+
+Descripción de cada componente/servicio
+
+Tecnologías específicas para cada capa
+
+Flujos de datos principales
+
+Estrategias de escalabilidad y resiliencia
+
+Stack definido:
+
+Frontend: React + TypeScript + Vite
+
+Backend: FastAPI + Python async
+
+Database: Supabase (PostgreSQL + pgvector + Auth + Storage)
+
+AI/ML: OpenAI API (GPT-4, text-embedding-3-large)
+
+Cache: Redis
+
+Queue: Celery + Redis
+
+Observability: Braintrust, LangSmith, structlog
+
+Deployment: Docker + Railway/Vercel
+
+Componentes principales:
+
+Web App (React)
+
+API Gateway (FastAPI)
+
+AI Matching Service
+
+Notification Service
+
+Scheduling Service
+
+Analytics Service
+
+Supabase (DB + Auth + Storage)
+
+External integrations (Email, Calendar, LinkedIn)
+
+text
+
+---
+
+## 5. Diagrama C4 - Component Level
+
+### Prompt:
+Crea un diagrama C4 de nivel Component (nivel 3) del AI Matching Engine,
+el componente diferenciador de LTI que usa semantic search y ML para
+emparejar candidatos con vacantes.
+
+Stack técnico:
+
+FastAPI + Python async
+
+Supabase (PostgreSQL + pgvector)
+
+OpenAI API (text-embedding-3-large + GPT-4)
+
+Redis (cache)
+
+Celery (background jobs)
+
+Observability: structlog, Prometheus, LangSmith/Braintrust
+
+El diagrama debe mostrar:
+
+Componentes internos del AI Matching Engine container:
+
+API Layer (REST controllers, WebSocket handlers, Auth middleware)
+
+Orchestration (Match Orchestrator, Job Analyzer, Candidate Analyzer,
+Score Calculator)
+
+AI/ML Components (Embedding Engine, Vector Search, Skill Extractor,
+Bias Detector, Ranking Model)
+
+Data Components (Repositories, Cache)
+
+Observability (Logger, Metrics, Tracer)
+
+Background Jobs (Batch Matcher, Model Retrainer)
+
+Relaciones entre componentes (dependencias, flujo de datos)
+
+Sistemas externos:
+
+OpenAI API (embeddings + GPT-4)
+
+Supabase PostgreSQL + pgvector
+
+Redis (cache + queue)
+
+Tecnologías específicas en cada componente:
+
+"OpenAI text-embedding-3-large" (no solo "OpenAI")
+
+"pgvector cosine similarity"
+
+"XGBoost ranking model"
+
+"spaCy NER + LLM skill extraction"
+
+"structlog JSON logging"
+
+"Celery periodic tasks"
+
+Formato:
+
+Sintaxis Mermaid con subgrafos por responsabilidad
+
+Estilos visuales diferenciados (colores por tipo de componente)
+
+Flechas que muestren flujo de datos
+
+Nombres descriptivos (no genéricos)
+
+Enfoque:
+
+Priorizar componentes AI/ML que aportan valor diferencial
+
+Mostrar flujo completo: request → cache → AI pipeline → response
+
+Evidenciar observabilidad en componentes críticos
+
+Incluir cache strategy (Redis TTL 15min)
+
+Mostrar bias detection en scoring pipeline
+
+text
+
+### Resultado:
+
+graph TB
+subgraph "AI Matching Engine Container"
+subgraph "API Layer"
+API[Matching API Controller
+FastAPI REST + async]
+WSHandler[WebSocket Handler
+Real-time match updates]
+AuthMW[Auth Middleware
+JWT validation]
+end
+
+text
+    subgraph "Orchestration Components"
+        MatchOrchestrator[Match Orchestrator<br/>Coordina pipeline matching]
+        JobAnalyzer[Job Analyzer<br/>Extrae skills + requirements]
+        CandidateAnalyzer[Candidate Analyzer<br/>Parsea CV + perfil]
+        ScoreCalculator[Score Calculator<br/>Calcula match score ponderado]
+    end
+
+    subgraph "AI/ML Components"
+        EmbeddingEngine[Embedding Engine<br/>OpenAI text-embedding-3-large]
+        VectorSearch[Vector Search<br/>pgvector similarity search]
+        SkillExtractor[Skill Extractor<br/>spaCy NER + LLM]
+        BiasDetector[Bias Detector<br/>Fairness analyzer]
+        RankingModel[Ranking Model<br/>XGBoost/LightGBM]
+    end
+
+    subgraph "Data Components"
+        CandidateRepo[Candidate Repository<br/>Supabase client]
+        JobRepo[Job Repository<br/>Supabase client]
+        MatchCache[Match Cache<br/>Redis TTL 15min]
+        FeedbackRepo[Feedback Repository<br/>Almacena hiring outcomes]
+    end
+
+    subgraph "Observability"
+        Logger[Logger<br/>structlog JSON logs]
+        Metrics[Metrics Collector<br/>Prometheus/Braintrust]
+        Tracer[Tracer<br/>LangSmith/Braintrust]
+    end
+
+    subgraph "Background Jobs"
+        BatchMatcher[Batch Matcher<br/>Celery periodic task]
+        ModelRetrainer[Model Retrainer<br/>Retrain con feedback]
+    end
+end
+
+subgraph "External Systems"
+    LLM[OpenAI API<br/>GPT-4 + embeddings]
+    DB[(Supabase PostgreSQL<br/>+ pgvector)]
+    CacheStore[(Redis)]
+    Queue[Message Queue<br/>Celery + Redis]
+end
+
+%% API Layer connections
+API --> AuthMW
+AuthMW --> MatchOrchestrator
+WSHandler --> MatchOrchestrator
+
+%% Orchestration flow
+MatchOrchestrator --> JobAnalyzer
+MatchOrchestrator --> CandidateAnalyzer
+MatchOrchestrator --> ScoreCalculator
+MatchOrchestrator --> MatchCache
+
+%% AI/ML pipeline
+JobAnalyzer --> SkillExtractor
+JobAnalyzer --> EmbeddingEngine
+CandidateAnalyzer --> SkillExtractor
+CandidateAnalyzer --> EmbeddingEngine
+
+EmbeddingEngine --> VectorSearch
+VectorSearch --> RankingModel
+RankingModel --> BiasDetector
+BiasDetector --> ScoreCalculator
+
+%% Data access
+JobAnalyzer --> JobRepo
+CandidateAnalyzer --> CandidateRepo
+ScoreCalculator --> MatchCache
+FeedbackRepo --> ModelRetrainer
+
+%% Background jobs
+BatchMatcher --> MatchOrchestrator
+ModelRetrainer --> RankingModel
+
+%% External connections
+JobRepo --> DB
+CandidateRepo --> DB
+VectorSearch --> DB
+MatchCache --> CacheStore
+EmbeddingEngine --> LLM
+SkillExtractor --> LLM
+BatchMatcher --> Queue
+ModelRetrainer --> Queue
+
+%% Observability
+MatchOrchestrator --> Logger
+MatchOrchestrator --> Metrics
+MatchOrchestrator --> Tracer
+EmbeddingEngine --> Tracer
+RankingModel --> Metrics
+
+classDef api fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+classDef orchestration fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+classDef ai fill:#fff3e0,stroke:#e65100,stroke-width:2px
+classDef data fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+classDef observability fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+classDef background fill:#f1f8e9,stroke:#33691e,stroke-width:2px
+classDef external fill:#eceff1,stroke:#263238,stroke-width:3px
+
+class API,WSHandler,AuthMW api
+class MatchOrchestrator,JobAnalyzer,CandidateAnalyzer,ScoreCalculator orchestration
+class EmbeddingEngine,VectorSearch,SkillExtractor,BiasDetector,RankingModel ai
+class CandidateRepo,JobRepo,MatchCache,FeedbackRepo data
+class Logger,Metrics,Tracer observability
+class BatchMatcher,ModelRetrainer background
+class LLM,DB,CacheStore,Queue external
+text
+
+### Análisis del diagrama:
+
+**Componentes clave (24 internos + 4 externos):**
+
+1. **API Layer (3):** Controllers REST/WebSocket + Auth
+2. **Orchestration (4):** Coordina pipeline de matching
+3. **AI/ML (5):** Embeddings, vector search, NER, bias detection, ML ranking
+4. **Data (4):** Repositories + cache Redis
+5. **Observability (3):** Logs estructurados, métricas, tracing
+6. **Background Jobs (2):** Batch matching nocturno + reentrenamiento ML
+
+**Flujo de ejecución:**
+1. Request → Auth → Match Orchestrator
+2. Orchestrator consulta cache (hit → return)
+3. Si miss: Job Analyzer + Candidate Analyzer (paralelo)
+4. Embedding Engine genera vectors 3072-dim
+5. Vector Search query pgvector (cosine similarity)
+6. Ranking Model + Bias Detector
+7. Score Calculator combina señales
+8. Cache + return response
+
+**Valor diferencial:**
+- Semantic matching (embeddings) vs keyword matching tradicional
+- Bias detection automática en scoring
+- ML ranking con feedback loop (hiring outcomes)
+- Cache inteligente (reduce costos API OpenAI)
+- Observabilidad completa (logs, traces, metrics)
+
+---
+
+## Notas sobre el proceso
+
+**Asistente IA utilizado:** Perplexity AI (espacio personalizado Python 🐍)
+
+**Metodología:**
+- Prompts iterativos con contexto incremental
+- Especificación de stack técnico en cada prompt
+- Refinamiento basado en mejores prácticas AI4Devs
+- Validación de diagramas Mermaid con renderizado
+
+**Tiempo estimado:**
+- Prompt engineering: 30 min
+- Generación de diagramas: 45 min
+- Revisión y ajustes: 15 min
+- **Total: ~90 minutos**
+
+**Lecciones aprendidas:**
+1. Especificar tecnologías exactas (no genéricas) mejora la precisión
+2. Dividir prompts complejos en subsecciones aumenta la calidad
+3. Incluir "formato esperado" reduce iteraciones
+4. Ejemplos de output deseado aceleran convergencia
+5. Validar sintaxis Mermaid antes de documentar
